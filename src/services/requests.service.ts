@@ -70,4 +70,8 @@ export const requestsService = {
     const { data } = await api.get<PaginatedResponse<FacultyRequest>>('/requests/faculty', { params });
     return data;
   },
+  getById: async (id: string): Promise<any> => {
+    const { data } = await api.get<ApiResponse<any>>(`/requests/${id}`);
+    return data.data;
+  },
 };
