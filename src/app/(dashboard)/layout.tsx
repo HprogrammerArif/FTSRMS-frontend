@@ -3,7 +3,7 @@
 import { useAuthStore } from '@/stores/auth.store';
 import Link from 'next/link';
 import { useRouter, usePathname } from 'next/navigation';
-import { LayoutDashboard, FileText, Landmark, ShieldCheck, LogOut, Loader2, Menu, CheckSquare, Users, FlaskConical, BookOpen } from 'lucide-react';
+import { LayoutDashboard, FileText, Landmark, ShieldCheck, LogOut, Loader2, Menu, CheckSquare, Users, FlaskConical, BookOpen, BarChart3, UserCog, Settings, Search } from 'lucide-react';
 import { useState, useEffect } from 'react';
 import { toast } from 'sonner';
 
@@ -17,6 +17,7 @@ export default function DashboardLayout({ children }: { children: React.ReactNod
   const pathname = usePathname();
   const { user, accessToken, clearAuth } = useAuthStore();
   const [mounted, setMounted] = useState(false);
+  const [searchVal, setSearchVal] = useState('');
 
   useEffect(() => {
     setMounted(true);
@@ -44,6 +45,13 @@ export default function DashboardLayout({ children }: { children: React.ReactNod
     router.push('/login');
   };
 
+  const handleSearchSubmit = (e: React.FormEvent) => {
+    e.preventDefault();
+    if (searchVal.trim()) {
+      router.push(`/search?q=${encodeURIComponent(searchVal.trim())}`);
+    }
+  };
+
   const navItems = [
     { name: 'Dashboard',     href: '/dashboard',   icon: LayoutDashboard, roles: ['STUDENT', 'FACULTY', 'DEPT_HEAD', 'OFFICE_STAFF', 'ADMIN'] },
     { name: 'My Requests',  href: '/requests',    icon: FileText,        roles: ['STUDENT'] },
@@ -53,6 +61,9 @@ export default function DashboardLayout({ children }: { children: React.ReactNod
     { name: 'Supervision',  href: '/supervision',  icon: BookOpen,        roles: ['FACULTY', 'DEPT_HEAD', 'ADMIN'] },
     { name: 'Dept Board',   href: '/dept',         icon: ShieldCheck,     roles: ['DEPT_HEAD', 'ADMIN'] },
     { name: 'Office Portal',href: '/office',       icon: Landmark,        roles: ['OFFICE_STAFF', 'ADMIN'] },
+    { name: 'Admin Users',  href: '/admin/users',  icon: UserCog,         roles: ['ADMIN'] },
+    { name: 'Request Types',href: '/admin/request-types', icon: Settings,  roles: ['ADMIN'] },
+    { name: 'Analytics',    href: '/admin/analytics', icon: BarChart3,     roles: ['ADMIN'] },
   ];
 
   const allowedNavs = navItems.filter((item) => item.roles.includes(user.role));
@@ -106,6 +117,17 @@ export default function DashboardLayout({ children }: { children: React.ReactNod
               Role: <Badge variant="secondary" className="ml-1 capitalize">{user.role.replace(/_/g, ' ').toLowerCase()}</Badge>
             </span>
           </div>
+
+          <form onSubmit={handleSearchSubmit} className="hidden sm:flex items-center relative w-64 max-w-sm">
+            <Search size={14} className="absolute left-3 text-muted-foreground" />
+            <input
+              type="search"
+              placeholder="Search requests..."
+              value={searchVal}
+              onChange={(e) => setSearchVal(e.target.value)}
+              className="flex h-8.5 w-full rounded-full border border-input bg-muted/30 px-8 py-1 text-xs shadow-inner transition-colors outline-none focus:border-ring focus:bg-background focus:ring-1 focus:ring-ring"
+            />
+          </form>
 
           <div className="flex items-center space-x-4">
             <NotificationBell />

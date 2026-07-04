@@ -74,4 +74,8 @@ export const requestsService = {
     const { data } = await api.get<ApiResponse<any>>(`/requests/${id}`);
     return data.data;
   },
+  search: async (q: string): Promise<any[]> => {
+    const { data } = await api.get<ApiResponse<any[]>>('/search', { params: { q } });
+    return data.data;
+  },
 };

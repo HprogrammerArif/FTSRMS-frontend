@@ -5,13 +5,14 @@ import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query';
 import { useParams, useRouter } from 'next/navigation';
 import { useForm } from 'react-hook-form';
 import { toast } from 'sonner';
-import { Loader2, ArrowLeft, Send, CheckCircle2, XCircle, Forward, HelpCircle, CornerDownLeft } from 'lucide-react';
+import { Loader2, ArrowLeft, Send, CheckCircle2, XCircle, Forward, HelpCircle, CornerDownLeft, Sparkles } from 'lucide-react';
 import Link from 'next/link';
 import { format } from 'date-fns';
 
 import { useAuthStore } from '@/stores/auth.store';
 import { requestsService } from '@/services/requests.service';
 import { actionsService } from '@/services/actions.service';
+import { adminService } from '@/services/admin.service';
 import { Button, buttonVariants } from '@/components/ui/button';
 import { Card, CardHeader, CardTitle, CardDescription, CardContent } from '@/components/ui/card';
 import { Badge } from '@/components/ui/badge';
@@ -46,6 +47,18 @@ export default function RequestDetailPage() {
   const [remarks, setRemarks] = useState('');
   const [commentText, setCommentText] = useState('');
   const [isInternalComment, setIsInternalComment] = useState(false);
+  const [aiSummary, setAiSummary] = useState<string | null>(null);
+
+  const { mutate: generateSummary, isPending: isSummaryPending } = useMutation({
+    mutationFn: () => adminService.summarize(id),
+    onSuccess: (data) => {
+      setAiSummary(data);
+      toast.success('AI summary generated successfully.');
+    },
+    onError: (err: any) => {
+      toast.error(err.message || 'Failed to generate AI summary.');
+    },
+  });
 
   const { data: request, isLoading, error } = useQuery({
     queryKey: ['request-detail', id],
@@ -165,6 +178,51 @@ export default function RequestDetailPage() {
                   ))}
                 </div>
               </div>
+            </CardContent>
+          </Card>
+
+          {/* AI Executive Summary Card */}
+          <Card className="shadow-md border-violet-200/50 bg-gradient-to-br from-background to-violet-50/20 dark:from-background dark:to-violet-950/5">
+            <CardHeader className="flex flex-row items-center justify-between pb-3">
+              <div>
+                <CardTitle className="text-lg font-bold flex items-center gap-2">
+                  <Sparkles className="text-violet-500 animate-pulse" size={18} />
+                  AI Executive Summary
+                </CardTitle>
+                <CardDescription className="text-xs">
+                  Generate an instant brief of the request details, progress trail, and public discussions.
+                </CardDescription>
+              </div>
+              <Button
+                variant="outline"
+                size="sm"
+                className="border-violet-300/40 text-violet-700 dark:text-violet-300 hover:bg-violet-100/50 dark:hover:bg-violet-950/20 transition-all font-medium text-xs gap-1.5"
+                onClick={() => generateSummary()}
+                disabled={isSummaryPending}
+              >
+                {isSummaryPending ? (
+                  <>
+                    <Loader2 size={13} className="animate-spin" />
+                    Generating...
+                  </>
+                ) : (
+                  <>
+                    <Sparkles size={13} />
+                    {aiSummary ? 'Regenerate' : 'Generate Summary'}
+                  </>
+                )}
+              </Button>
+            </CardHeader>
+            <CardContent>
+              {aiSummary ? (
+                <div className="bg-violet-500/5 border border-violet-500/10 rounded-md p-3.5 text-sm text-foreground/90 font-medium leading-relaxed italic">
+                  "{aiSummary}"
+                </div>
+              ) : (
+                <p className="text-xs text-muted-foreground italic text-center py-2">
+                  No summary generated yet. Click 'Generate Summary' to run Gemini analysis on this request.
+                </p>
+              )}
             </CardContent>
           </Card>
 
