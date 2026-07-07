@@ -38,7 +38,7 @@ export default function DeptHeadDashboard() {
     queryKey: ['dept-faculty-members'],
     queryFn: async () => {
       const { data } = await api.get('/admin/users', { params: { role: 'FACULTY', limit: 100 } });
-      return data.data.data;
+      return data.data || [];
     },
   });
 

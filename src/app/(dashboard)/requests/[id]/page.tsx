@@ -77,9 +77,9 @@ export default function RequestDetailPage() {
         default: throw new Error('Unsupported action');
       }
     },
-    onSuccess: (updatedData) => {
+    onSuccess: () => {
       toast.success('Action performed successfully!');
-      queryClient.setQueryData(['request-detail', id], updatedData);
+      queryClient.invalidateQueries({ queryKey: ['request-detail', id] });
       setRemarks('');
     },
     onError: (err: any) => {
