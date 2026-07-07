@@ -21,6 +21,7 @@ export interface StudentRequest {
   request_id: string;
   status: string;
   priority: string;
+  version: number;
   created_at: string;
   request_type: { name: string; code: string };
   handler_user: { first_name: string; last_name: string } | null;
@@ -32,6 +33,7 @@ export interface FacultyRequest {
   request_id: string;
   status: string;
   priority: string;
+  version: number;
   created_at: string;
   request_type: { name: string; code: string };
   student: {

@@ -37,12 +37,8 @@ export default function DeptHeadDashboard() {
   const { data: facultyMembers } = useQuery<FacultyMember[]>({
     queryKey: ['dept-faculty-members'],
     queryFn: async () => {
-      const { data } = await api.get('/users/me'); // Simple fallback to fetch active dept context if needed
-      // Mocking/fetching user listing matching department
-      return [
-        { id: '2867ef51-24ff-4fcb-8ec6-368725835bc3', first_name: 'Dr. Sarah', last_name: 'Al-Hussaini', role: 'FACULTY' },
-        { id: '7efcba61-82b1-4235-8664-927361957262', first_name: 'Prof. James', last_name: 'Manning', role: 'FACULTY' },
-      ];
+      const { data } = await api.get('/admin/users', { params: { role: 'FACULTY', limit: 100 } });
+      return data.data.data;
     },
   });
 
@@ -121,7 +117,7 @@ export default function DeptHeadDashboard() {
                           <Button
                             size="sm"
                             variant="outline"
-                            onClick={() => setSelectedRequest({ id: req.id, version: 1 })}
+                            onClick={() => setSelectedRequest({ id: req.id, version: req.version })}
                           >
                             <UserCheck size={14} className="mr-1" /> Reassign
                           </Button>

@@ -70,6 +70,7 @@ export default function RequestDetailPage() {
       switch (action) {
         case 'approve': return actionsService.approve(id, payload);
         case 'reject': return actionsService.reject(id, payload);
+        case 'forward': return actionsService.forward(id, payload);
         case 'requestInfo': return actionsService.requestInfo(id, payload);
         case 'resolve': return actionsService.resolve(id, payload);
         case 'return': return actionsService.return(id, payload);
@@ -343,7 +344,7 @@ export default function RequestDetailPage() {
                   >
                     <HelpCircle size={16} className="mr-1.5" /> Ask Info
                   </Button>
-                  {user?.role === 'OFFICE_STAFF' ? (
+                   {user?.role === 'OFFICE_STAFF' ? (
                     <>
                       <Button
                         onClick={() => handleAction('resolve')}
@@ -361,7 +362,16 @@ export default function RequestDetailPage() {
                         <CornerDownLeft size={16} className="mr-1.5" /> Return to Faculty
                       </Button>
                     </>
-                  ) : null}
+                  ) : (
+                    <Button
+                      onClick={() => handleAction('forward')}
+                      disabled={isActionPending}
+                      variant="outline"
+                      className="col-span-2 border-indigo-400 text-indigo-700 dark:text-indigo-300 hover:bg-indigo-50 dark:hover:bg-indigo-950/20"
+                    >
+                      <Forward size={16} className="mr-1.5" /> Forward to Next Step
+                    </Button>
+                  )}
                 </div>
               </CardContent>
             </Card>

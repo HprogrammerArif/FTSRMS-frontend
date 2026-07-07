@@ -50,14 +50,7 @@ export default function RequestTypesPage() {
   });
 
   const { mutate: create, isPending } = useMutation({
-    mutationFn: (data: FormData) =>
-      adminService.listRequestTypes().then(() =>
-        fetch(`${process.env.NEXT_PUBLIC_API_URL}/admin/request-types`, {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${localStorage.getItem('accessToken')}` },
-          body: JSON.stringify(data),
-        })
-      ),
+    mutationFn: (data: FormData) => adminService.createRequestType(data),
     onSuccess: () => {
       toast.success('Request type created');
       qc.invalidateQueries({ queryKey: ['admin-request-types'] });

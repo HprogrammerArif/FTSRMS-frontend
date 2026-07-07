@@ -85,7 +85,11 @@ export default function StudentRequestsPage() {
                 <TableBody>
                   {data.data.map((req) => (
                     <TableRow key={req.id}>
-                      <TableCell className="font-medium">{req.request_id}</TableCell>
+                      <TableCell className="font-semibold">
+                        <Link href={`/requests/${req.id}`} className="hover:underline text-primary">
+                          {req.request_id}
+                        </Link>
+                      </TableCell>
                       <TableCell>{req.request_type.name}</TableCell>
                       <TableCell>
                         <Badge variant="secondary" className={priorityColors[req.priority]}>

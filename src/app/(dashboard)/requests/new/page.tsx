@@ -136,7 +136,7 @@ export default function NewRequestPage() {
                   <h3 className="text-sm font-semibold tracking-wide uppercase text-muted-foreground">
                     Required Details
                   </h3>
-                  {selectedType.dynamic_schema.fields.map((field) => (
+                  {((selectedType.dynamic_schema as any)?.fields || []).map((field: any) => (
                     <div key={field.name} className="space-y-1.5">
                       <label htmlFor={`field-${field.name}`} className="text-sm font-medium">
                         {field.label} {field.required && <span className="text-destructive">*</span>}

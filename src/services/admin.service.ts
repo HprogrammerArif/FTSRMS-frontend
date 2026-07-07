@@ -51,6 +51,10 @@ export const adminService = {
     const { data } = await api.get<ApiResponse<RequestTypeAdmin[]>>('/admin/request-types');
     return data.data;
   },
+  createRequestType: async (payload: { name: string; code: string; description?: string }) => {
+    const { data } = await api.post<ApiResponse<RequestTypeAdmin>>('/admin/request-types', payload);
+    return data.data;
+  },
   toggleRequestType: async (id: number, is_active: boolean) => {
     const { data } = await api.patch<ApiResponse<RequestTypeAdmin>>(`/admin/request-types/${id}/toggle`, { is_active });
     return data.data;
